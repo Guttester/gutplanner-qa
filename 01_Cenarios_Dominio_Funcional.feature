@@ -1,26 +1,29 @@
+Feature: GutPlanner - Cenários de Domínio e Funcionais
 # ---------------- Módulo: Autenticação ----------------
-Feature: Realização de login e fluxos de funcionalidades principais.
+Rule: Autenticação
 
 # Dominio
-Scenario: CT01 - Validar campo de email com um registro cadastrado
-Given
-When
-Then
+Scenario: CT01 - Validar campo de e-mail com formato válido
+Given estou na tela de login de usuário
+When preencho o campo de e-mail com "usuario@example.com"
+Then a mensagem "Informe um e-mail válido." não deve ser exibida
 
-Scenario: CT02 - Validar campo de senha com um registro cadastrado
-Given
-When
-Then
+Scenario: CT02 - Validar campo de senha com atributo valido
+Given estou na tela principal de login de usuário
+When preencho o campo de senha com algum atributo
+Then a mensagem "Informe sua senha." não deve ser exibida
 
-Scenario: CT03 - Validar campo de email com um registro invalido
-Given
-When
-Then
+Scenario: CT03 - Validar campo de e-mail com formato inválido
+Given estou na tela principal de login de usuário
+When preencho o campo de e-mail com: 
+        | usuarioexample.com |
+        | Vazio              |
+Then deve mostrar a mensagem "Informe um e-mail válido."
 
 Scenario: CT04 - Validar campo com senha vazia.
-Given
-When
-Then
+Given estou na tela principal de login de usuário
+When clico no campo e retiro foco dele
+Then deve mostrar a mensagem "Informe sua senha."
 
 # Funcional
 Scenario: CT05 - Validar login com usuário já cadastrado
@@ -72,58 +75,59 @@ When quando clico no text button "Entre em contato"
 Then será direcionado para tela de contato
 
 # ---------------- Módulo: Cadastro ----------------
-Feature: Cadastro de usuário
+Rule: Cadastro de usuário
 
 # Dominio
 Scenario: CT14 - Validar campo nome com um atributo valido
-Given 
-When 
-Then 
+Given estou na tela de cadastro de usuário
+When clico e preencho o campo nome com "Algum nome"
+Then a mensagem "Preencha nome" não deve aparecer
 
-Scenario: CT15 - Validar campo email com um atributo valido
-Given
-When
-Then
+Scenario: CT15 - Validar campo de e-mail com formato válido
+Given estou na tela de cadastro de usuário
+When preencho o campo de e-mail com "usuario@example.com"
+Then a mensagem "Preencha e-mail." não deve ser exibida
 
 Scenario: CT16 - Validar campo senha com um atributo superior a 8 caracteres
-Given
-When
-Then
+Given estou na tela de cadastro de usuário
+When clico e preencho o campo senha com "A12345678"
+Then a mensagem "Preencha senha" não deve aparecer
 
-Scenario: CT17 - Validar campo comfirmar senha com um registro valido
-Given
-When
-Then
+Scenario: CT17 - Validar campo comfirmar senha com atributo identico ao campo senha
+Given estou na tela de cadastro de usuário
+When clico e preencho o campo senha com "A12345678"
+Then a mensagem "A confirmação não corresponde à senha." não deve aparecer
 
 Scenario: CT18 - Validar mensagem campo nome vazio
-Given
-When
-Then "Preencha nome"
+Given estou na tela de cadastro de usuário
+When clico no campo nome e retiro foco
+Then a mensagem "Preencha nome" deve aparecer
 
 Scenario: CT19 - Validar mensagem campo email vazio
-Given
-When
-Then "Preencha e-mail"
+Given estou na tela de cadastro de usuário
+When clico no campo email e retiro foco
+Then a mensagem "Preencha e-mail" deve aparecer
 
 Scenario: CT20 - Validar mensagem campo senha vazio
-Given
-When
-Then "Preencha senha"
+Given estou na tela de cadastro de usuário
+When clico no campo senha e retiro foco
+Then a mensagem "Preencha senha" deve aparecer
 
 Scenario: CT21 - Validar mensagem campo Confirmar senha vazio
-Given
-When
-Then
+Given estou na tela de cadastro de usuário
+When clico no campo confirmar senha e retiro foco
+Then a mensagem "Preencha confirmação da senha." não deve aparecer
 
 Scenario: CT22 - Validar mensagem campo senha com digitos inferior a 8 caracteres
-Given
-When
-Then "A senha deve ter pelo menos 8 caracteres."
+Given estou na tela de cadastro de usuário
+When clico e preencho o campo senha infernior a 8 caracteres com "A12345"
+Then a mensagem "A senha deve ter pelo menos 8 caracteres." deve aparecer
 
 Scenario: CT23 - Validar mensagem campo Confirmar senha com atributo diferente ao do campo Senha
-Given
-When
-Then "A confirmação não corresponde à senha."
+Given estou na tela de cadastro de usuário
+When clico e preencho o campo confirmar com senha 
+        | "A12345678" |
+Then a mensagem "A confirmação não corresponde à senha." deve aparecer
 
 # Funcional
 Scenario: CT24 - Validar mostrar senha
@@ -146,8 +150,9 @@ Given
 When
 Then
 
-
 # ---------------- Módulo: Projetos ----------------
+Rule: Gerencimento de projetos
+
 Scenario: CT28 - Validar cadastro de projeto
 Given
 When
@@ -164,6 +169,8 @@ When
 Then
 
 # ---------------- Módulo: Tarefas ----------------
+Rule: Gerencimento de tarefas
+
 # Dominio/Funcional
 Scenario: CT31 - Validar cadastro de tarefa
 Given
@@ -287,6 +294,8 @@ When
 Then 
 
 # ---------------- Módulo: Dashboard ----------------
+Rule: Visualização Dashboard
+
 # Funcional
 Scenario: CT55 - Validar Dashboard indicador de projetos
 Given 
@@ -334,6 +343,8 @@ When
 Then 
 
 # ---------------- Módulo: Meu perfil ----------------
+Rule:  Meu Perfil
+
 # Funcional
 Scenario: CT64 - Validar alteração de nome de demonstração
 Given 
@@ -366,6 +377,8 @@ When
 Then 
 
 # ---------------- Módulo: Projeto Kanban ----------------
+Rule: Gerenciamento Kanban
+
 # Funcional
 Scenario: CT70 - Validar movimentação de tarefa entre colunas
 Given estou na tela inicial de usuário
