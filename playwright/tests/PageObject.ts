@@ -21,20 +21,17 @@ export const NavbarGuttester= "#navbar-guttester";
 
 // Cadastro User
 export const CadastroName= "#cadastro-name";
-export const CadastroEmail= "#";
-export const CadastroSenha= "#";
-export const CadastroConfirmarSenha= "#";
+export const CadastroEmail= "#cadastro-email";
+export const CadastroSenha= "#cadastro-password";
+export const CadastroConfirmarSenha= "#cadastro-confirmation";
 export const CadastroNameError= "#cadastro-name-error";
-export const CadastroEmailError= "#";
-export const CadastroSenhaError= "#";
-export const CadastroSenhaOitoCaracteres= "#";
-export const CadastroConfirmarSenhaError= "#";
-export const CadastroConfirmarSenhaNaoCorrespondente= "#";
+export const CadastroEmailError= "#cadastro-email-error";
+export const CadastroSenhaError= "#cadastro-password-error";
+export const CadastroConfirmarSenhaError= "#cadastro-confirmation-error";
 
 export const MostrarOcultarSenha= "#cadastro-password-toggle";
 export const ButtonCadastro= "#cadastro-submit";
 export const RetornarPrincipal= "#cadastro-login";
 
 // 
-
 export const p= "#";

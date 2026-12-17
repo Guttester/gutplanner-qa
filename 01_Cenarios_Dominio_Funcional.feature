@@ -95,7 +95,8 @@ Then a mensagem "Preencha senha" não deve aparecer
 
 Scenario: CT17 - Validar campo comfirmar senha com atributo identico ao campo senha
 Given estou na tela de cadastro de usuário
-When clico e preencho o campo senha com "A12345678"
+And clico e preencho o campo senha com "A12345678"
+When preencho o campo Confirmar senha com "A12345678"
 Then a mensagem "A confirmação não corresponde à senha." não deve aparecer
 
 Scenario: CT18 - Validar mensagem campo nome vazio
@@ -638,7 +639,7 @@ And não deverá realizar o compartilhamento do projeto
 Rule: Gerenciamento Kanban
 
 # Funcional
-Scenario: CT769 - Validar movimentação de tarefa entre colunas
+Scenario: CT69 - Validar movimentação de tarefa entre colunas
 Given que estou logado no portal User com usuário cadastrado
 And possuo projetos com tarefas cadastradas
 And seleciono um projeto
