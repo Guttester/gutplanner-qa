@@ -1,10 +1,10 @@
-
 # ============================================================
 # QA AUTOMATION — GLOBAL .GITIGNORE
 # Frameworks: Cypress | Playwright | Pytest | Selenium
 # Runtimes: Node.js | Python | Java
 # ============================================================
 
+README
 .github
 
 # ============================================================

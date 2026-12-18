@@ -1,7 +1,7 @@
 import { Page } from '@playwright/test';
 import { Username, Password, SiteGutPlanner, ButtonEntrar } from '../PageObject';
 
-export const LoginGutPlanner = async (page: Page) => {
+export const LoginGutPlannerNoParamenter = async (page: Page) => {
     //User Valido
     let email= "tester@hotmail.com"; let password= "gutester123";
     await page.goto(SiteGutPlanner);
