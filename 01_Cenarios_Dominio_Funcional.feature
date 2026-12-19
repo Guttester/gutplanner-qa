@@ -447,7 +447,7 @@ Then clico em salvar tarefa
 And será cadastrado essa tarefa para este projeto
 And será exibida está tarefa recém cadastrada no route deste projeto:{Id}
 
-Scenario: CT50 - Validar cancelamento de cadastro.
+Scenario: CT50 - Validar cancelamento de cadastro de tarefa.
 Given que estou logado no portal User com usuário cadastrado
 And cadastro um novo projeto
 And estou na tela de tarefas deste projeto

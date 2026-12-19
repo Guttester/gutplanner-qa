@@ -1,0 +1,81 @@
+name: Playwright
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Grupo de testes
+        type: choice
+        default: 'Todos'
+        options:
+          - 'Todos'
+          - '@Projeto'
+          - '@Tarefa'
+          - '@Autenticacao'
+          - '@Cadastro'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playwright-gutplanner
+  cancel-in-progress: false
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: playwright
+
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: playwright/package-lock.json
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Instalar navegadores
+        run: npx playwright install --with-deps
+
+      - name: Executar testes
+        env:
+          TAG: ${{ inputs.tag || 'Todos' }}
+        run: |
+          grupos=('@Projeto' '@Tarefa' '@Autenticacao' '@Cadastro')
+          if [[ "$TAG" != "Todos" ]]; then
+            grupos=("$TAG")
+          fi
+
+          resultado=0
+          for grupo in "${grupos[@]}"; do
+            case "$grupo" in
+              @Projeto|@Tarefa) workers=1 ;;
+              @Autenticacao|@Cadastro) workers=100% ;;
+              *) exit 1 ;;
+            esac
+
+            echo "::group::$grupo"
+            export PLAYWRIGHT_HTML_OUTPUT_DIR="playwright-report/${grupo#@}"
+            npx playwright test --grep "$grupo" --workers="$workers" --reporter=list,html || resultado=1
+            echo "::endgroup::"
+          done
+          exit "$resultado"
+
+      - name: Salvar relatório HTML
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright/playwright-report/
+          retention-days: 7
