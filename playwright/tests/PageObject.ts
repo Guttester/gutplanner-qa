@@ -89,6 +89,7 @@ export const OpenInformation = 'summary:has-text("Informações da tarefa")';
 export const OpenChecklist= 'summary:has-text("Checklist")';
 export const OpenLabels= 'summary:has-text("Etiquetas")';
 export const OpenAttachments= 'summary:has-text("Anexos")';
+export const OpenDescription = 'summary:has-text("Descrição")';
 
 // Tarefas - Tarefa vinculada (Categoria Bug)
 export const TaskLinked= "#editor-linked-task";
@@ -101,6 +102,7 @@ export const TaskChecklistTitle= "#editor-checklist-title";
 export const ButtonTaskChecklistAdd= "#editor-add-checklist";
 export const TaskChecklistCheckbox= 'input[type="checkbox"][id^="editor-check-"]';
 export const TaskChecklistItem= '[id^="editor-check-title-"]';
+export const TaskChecklistRemove= "#removeChecklist"
 
 // Tarefas - Etiquetas
 export const TaskLabels= "#editor-labels";
