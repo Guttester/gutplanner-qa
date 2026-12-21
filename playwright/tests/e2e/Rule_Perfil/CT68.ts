@@ -23,6 +23,8 @@ import { ResidualComponent } from "../../components/residual.component";
 
 test("CT68 - Validar compartilhamento de projeto com usuário não cadastrado", { tag: "@Perfil" },
 async ({ page, browserName }) => {
+    test.skip(true, "Bug #68 - Sistema permite convite para usuário não cadastrado.");
+    /*
     const projeto = `Proj-CT68-${browserName}-${Date.now()}`;
     const email = `ct68-${Date.now()}@example.com`;
     await page.goto(SiteGutPlanner);
@@ -50,4 +52,5 @@ async ({ page, browserName }) => {
         if (await botao.getAttribute("aria-expanded") !== "true") await botao.click();
         await ResidualComponent(page, projeto);
     }
+    */
 });

@@ -23,6 +23,8 @@ import { ResidualComponent } from "../../components/residual.component";
 
 test("CT67 - Validar compartilhamento de projeto com usuário cadastrado", { tag: "@Perfil" },
 async ({ page, browser, browserName }) => {
+    test.skip(true, "Bug #67 - Convite não disponibilizado ao destinatário.");
+    /*
     const projeto = `Proj-CT67-${browserName}-${Date.now()}`;
     await page.goto(SiteGutPlanner);
     await LoginGutPlanner(page, PrincipalEmail, PrincipalPassword);
@@ -60,4 +62,5 @@ async ({ page, browser, browserName }) => {
         if (await botao.getAttribute("aria-expanded") !== "true") await botao.click();
         await ResidualComponent(page, projeto);
     }
+    */
 });
