@@ -116,6 +116,21 @@ export const ButtonTaskAttachmentAdd= "#editor-attachment-add";
 export const ButtonTaskCancel= "#editor-cancel";
 export const ButtonTaskSave= "#editor-save";
 
+// Dashboard
+export const DashIndicadorProjeto = "#indicator-projects p:first-of-type";
+export const DashIndicadorTarefa = "#indicator-tasks p:first-of-type";
+export const DashIndicadorAndamento = "#indicator-progress p:first-of-type";
+export const DashIndicadorConcluido = "#indicator-done p:first-of-type";
+export const ButtonDashTaskSearch= "#dashboard-task-search";
+export const ButtonDashHome = "#dashboard-home";
+export const DashProjectFilter = "#dashboard-project-filter";
+export const DashProjectSelected = "#dashboard-project-filter option:checked";
+export const DashTaskRow = '#dashboard-tasks li[id^="dashboard-task-"]';
+export const DashTaskEmpty = '#dashboard-tasks li:has-text("Nenhuma tarefa encontrada.")';
+export const ButtonDashRecentProject = '#dashboard-projects button[id^="dashboard-project-"]';
+export const ButtonDashTaskKanban = 'a[id^="dashboard-task-kanban-"]';
+export const ButtonDashTaskManage = 'a[id^="dashboard-task-manage-"]';
+
 
 
 export const k= "#";
