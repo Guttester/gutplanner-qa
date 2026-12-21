@@ -15,6 +15,7 @@ on:
           - '@Tarefa'
           - '@Autenticacao'
           - '@Cadastro'
+          - '@Dashboard'
 
 permissions:
   contents: read
