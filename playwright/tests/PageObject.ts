@@ -1,17 +1,23 @@
+export const PrincipalEmail= "tester@hotmail.com";
+export const PrincipalPassword= "gutester123";
+export const SecondEmail= "planner@hotmail.com";
+export const SecondPassword= "gutplanner90";
+
 // Painel principal publico
 export const SiteGutPlanner= "https://planner.guttester.io/";
 export const Notificacoes= "#notification-title"
 
 export const Username= "#login-username";
 export const Password= "#login-password";
-export const ButtonEntrar= "#login-submit"
+export const ButtonEntrar= "#login-submit";
+export const ButtonLogout = "#sidebar-logout";
 
 export const UsernameError= "#username-error";
 export const PasswordError= "#password-error";
 
-export const RecuperarSenha= "#login-recovery"
-export const CriarConta= "#login-signup"
-export const Contato= "#login-contact"
+export const RecuperarSenha= "#login-recovery";
+export const CriarConta= "#login-signup";
+export const Contato= "#login-contact";
 export const NavbarGutPlanner= "#navbar-home"
 export const NavbarGithub= "#navbar-github";
 export const NavbarLinkedin= "#navbar-linkedin";
@@ -130,6 +136,37 @@ export const DashTaskEmpty = '#dashboard-tasks li:has-text("Nenhuma tarefa encon
 export const ButtonDashRecentProject = '#dashboard-projects button[id^="dashboard-project-"]';
 export const ButtonDashTaskKanban = 'a[id^="dashboard-task-kanban-"]';
 export const ButtonDashTaskManage = 'a[id^="dashboard-task-manage-"]';
+
+// Perfil
+export const PerfilToggle= "#user-profile-toggle";
+export const ButtonMeuPerfil= "#user-my-profile";
+export const PerfilMenu= "#user-profile-menu";
+export const NamePerfilEditor= "#profile-name";
+export const ButtonPerfilSave= "#profile-save";
+export const PerfilAccountForm = "#profile-account-form";
+export const PerfilEmail = "#profile-email";
+
+// Perfil - Segurança e senha
+export const OpenSeguranca = 'summary:has-text("Segurança e senha")';
+export const PerfilPasswordForm = "#profile-password-form";
+export const PerfilPasswordHelp = "#password-help";
+export const PerfilSenhaAtual = "#profile-currentPassword";
+export const PerfilNovaSenha = "#profile-newPassword";
+export const PerfilConfirmarSenha = "#profile-confirmPassword";
+export const ButtonPerfilMostrarSenhas = "#profile-password-visibility";
+export const ButtonPerfilLimparSenhas = "#profile-password-clear";
+export const ButtonPerfilAlterarSenha = "#profile-change-password";
+export const PerfilSenhaFeedback = "#password-feedback";
+
+// Perfil - Compartilhar projeto
+export const PerfilConviteForm = "#project-invite-form";
+export const PerfilConviteProjeto = "#invite-project";
+export const PerfilConviteEmail = "#invite-email";
+export const ButtonPerfilRegistrarConvite = "#invite-create-draft";
+export const PerfilConvitePendente = 'li:has(button[id^="invite-remove-"])';
+export const ButtonPerfilRemoverConvite = '[id^="invite-remove-"]';
+export const PerfilConviteErro = 'app-meu-perfil [role="alert"], #notification-message';
+
 
 
 

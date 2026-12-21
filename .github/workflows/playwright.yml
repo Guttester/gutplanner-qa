@@ -16,6 +16,7 @@ on:
           - '@Autenticacao'
           - '@Cadastro'
           - '@Dashboard'
+          - '@Perfil'
 
 permissions:
   contents: read
@@ -53,7 +54,7 @@ jobs:
         env:
           TAG: ${{ inputs.tag || 'Todos' }}
         run: |
-          grupos=('@Projeto' '@Tarefa' '@Autenticacao' '@Cadastro')
+          grupos=('@Projeto' '@Tarefa' '@Autenticacao' '@Cadastro' '@Dashboard' '@Perfil' )
           if [[ "$TAG" != "Todos" ]]; then
             grupos=("$TAG")
           fi
@@ -61,7 +62,7 @@ jobs:
           resultado=0
           for grupo in "${grupos[@]}"; do
             case "$grupo" in
-              @Projeto|@Tarefa) workers=1 ;;
+              @Projeto|@Tarefa|@Dashboard|@Perfil) workers=1 ;;
               @Autenticacao|@Cadastro) workers=100% ;;
               *) exit 1 ;;
             esac
